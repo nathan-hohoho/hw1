@@ -18,13 +18,13 @@
 
 -- User stories
 --
--- - As a guest, I want to see a list of movies with the title, year released,
+-- - [x] As a guest, I want to see a list of movies with the title, year released,
 --   MPAA rating, and studio information.
--- - As a guest, I want to see the movies which a single studio has produced.
+-- - [x] As a guest, I want to see the movies which a single studio has produced.
 -- - As a guest, I want to see each movie's cast including each actor's
 --   name and the name of the character they portray.
 -- - As a guest, I want to see the movies which a single actor has acted in.
--- - As an agent, I want to assign myself as representing an actor.
+-- - [x] As an agent, I want to assign myself as representing an actor.
 -- - As an agent, I want to see only the list of actors I represent.
 -- * Note: The "guest" user role represents the experience prior to logging-in
 --   to an app and typically does not have a corresponding database table.
