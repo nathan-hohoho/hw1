@@ -102,20 +102,20 @@ CREATE TABLE movies (
     title TEXT,
     year_release INTEGER,
     mpaa_rating INTEGER,
-    studio.id INTEGER,
-    actor.id INTEGER
+    studio_id INTEGER,
+    actor_id INTEGER
 );
 --[ ] How do we resolve the many to many relationship of characters and movies?
 CREATE TABLE characters (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     character_name TEXT,
-    actor.id INTEGER,
-    movie.id INTEGER
+    actor_id INTEGER,
+    movie_id INTEGER
 );
 
 CREATE TABLE actors (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    agent.id INTEGER    
+    agent_id INTEGER    
 );
 
 CREATE TABLE agents (
