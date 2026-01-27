@@ -209,7 +209,7 @@ INSERT INTO agents DEFAULT VALUES;
 
 UPDATE actors 
 SET agent_id = 1,
-WHERE actor_name IN ('Christian Bale', 'Joseph Gordon-Levitt', 'Michael Caine');
+WHERE actor_name = 'Joseph Gordon-Levitt';
 
 -- Prints a header for the movies output
 .print "Movies"
@@ -218,6 +218,7 @@ WHERE actor_name IN ('Christian Bale', 'Joseph Gordon-Levitt', 'Michael Caine');
 
 -- ***TODO!***
 -- The SQL statement for the movies output goes here.
+SELECT * FROM movies;
 
 -- Example output:
 -- Movies
@@ -262,7 +263,7 @@ WHERE actor_name IN ('Christian Bale', 'Joseph Gordon-Levitt', 'Michael Caine');
 
 -- ***TODO!***
 -- The SQL statement for the represented actor(s) output goes here.
-
+SELECT * FROM agents;
 -- Example output:
 -- Represented by agent
 -- ====================
