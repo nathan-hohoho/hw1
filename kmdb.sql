@@ -223,7 +223,14 @@ WHERE actor_name = 'Joseph Gordon-Levitt';
 
 -- ***TODO!***
 -- The SQL statement for the movies output goes here.
-SELECT * FROM movies;
+SELECT 
+    movies.title, 
+    movies.year_release,
+    movies.mpaa_rating,
+    studios.studio_name
+FROM movies
+JOIN studios
+ON movies.studio_id = studios.id;
 
 -- Example output:
 -- Movies
