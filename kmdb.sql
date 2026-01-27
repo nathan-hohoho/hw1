@@ -247,6 +247,17 @@ ON movies.studio_id = studios.id;
 
 -- ***TODO!***
 -- The SQL statement for the cast output goes here.
+SELECT 
+    movies.title,
+    actors.actor_name,
+    characters.character_name
+FROM movies
+JOIN movie_character
+ON movies.id = movie_character.movie_id
+JOIN characters
+ON movie_character.character_id = characters.id
+JOIN actors
+ON characters.actor_id = actors.id;
 
 -- Example output:
 -- Top Cast
@@ -271,11 +282,14 @@ ON movies.studio_id = studios.id;
 .print ""
 .print "Represented by agent"
 .print "===================="
-.print ""
+
 
 -- ***TODO!***
 -- The SQL statement for the represented actor(s) output goes here.
-SELECT * FROM agents;
+SELECT 
+actors.actor_name 
+FROM actors
+WHERE agent_id = 1;
 -- Example output:
 -- Represented by agent
 -- ====================
