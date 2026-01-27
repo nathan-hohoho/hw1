@@ -151,6 +151,56 @@ INSERT INTO studios (
 )
 VALUES ('Warner Bros.');
 
+--Insert actors
+INSERT INTO actors DEFAULT VALUES; -- Christian Bale (id = 1)
+INSERT INTO actors DEFAULT VALUES; -- Michael Caine (id = 2)
+INSERT INTO actors DEFAULT VALUES; -- Liam Neeson (id = 3)
+INSERT INTO actors DEFAULT VALUES; -- Katie Holmes (id = 4)
+INSERT INTO actors DEFAULT VALUES; -- Gary Oldman (id = 5)
+INSERT INTO actors DEFAULT VALUES; -- Heath Ledger (id = 6)
+INSERT INTO actors DEFAULT VALUES; -- Aaron Eckhart (id = 7)
+INSERT INTO actors DEFAULT VALUES; -- Maggie Gyllenhaal (id = 8)
+INSERT INTO actors DEFAULT VALUES; -- Tom Hardy (id = 9)
+INSERT INTO actors DEFAULT VALUES; -- Joseph Gordon-Levitt (id = 10)
+INSERT INTO actors DEFAULT VALUES; -- Anne Hathaway (id = 11)
+
+--Insert characters for each actor
+INSERT INTO characters (character_name, actor_id) VALUES
+('Bruce Wayne', 1),
+('Alfred', 2),
+('Ra''s Al Ghul', 3),
+('Rachel Dawes', 4),
+('Commissioner Gordon', 5),
+('Joker', 6),
+('Harvey Dent', 7),
+('Rachel Dawes', 8),
+('Bane', 9),
+('John Blake', 10),
+('Selina Kyle', 11);
+
+
+--Link movies and characters
+INSERT INTO movie_character (movie_id, character_id) VALUES
+-- Batman Begins
+(1, 1),  -- Bruce Wayne
+(1, 2),  -- Alfred
+(1, 3),  -- Ra's Al Ghul
+(1, 4),  -- Rachel Dawes (Holmes)
+(1, 5),  -- Commissioner Gordon
+
+-- The Dark Knight
+(2, 1),  -- Bruce Wayne
+(2, 6),  -- Joker
+(2, 7),  -- Harvey Dent
+(2, 2),  -- Alfred
+(2, 8),  -- Rachel Dawes (Gyllenhaal)
+
+-- The Dark Knight Rises
+(3, 1),  -- Bruce Wayne
+(3, 5),  -- Commissioner Gordon
+(3, 9),  -- Bane
+(3, 10), -- John Blake
+(3, 11); -- Selina Kyle
 
 -- Prints a header for the movies output
 .print "Movies"
