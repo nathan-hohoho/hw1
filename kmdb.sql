@@ -96,6 +96,7 @@
 -- Drop existing tables, so you'll start fresh each time this script is run.
 DROP TABLE IF EXISTS movies;
 DROP TABLE IF EXISTS characters;
+DROP TABLE IF EXISTS movie_character;
 DROP TABLE IF EXISTS actors;
 DROP TABLE IF EXISTS agents;
 DROP TABLE IF EXISTS studios;
@@ -112,7 +113,7 @@ CREATE TABLE movies (
 CREATE TABLE characters (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     character_name TEXT,
-    actor_id INTEGER,
+    actor_id INTEGER
 );
 
 --Junction table of movie and characters, creates 2 one-to-many relatioships
@@ -126,12 +127,12 @@ CREATE TABLE movie_character (
 
 CREATE TABLE actors (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    agent_id INTEGER
+    agent_id INTEGER,
     actor_name TEXT    
 );
 
 CREATE TABLE agents (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id INTEGER PRIMARY KEY AUTOINCREMENT
 );
 
 CREATE TABLE studios (
@@ -212,7 +213,7 @@ INSERT INTO movie_character (movie_id, character_id) VALUES
 INSERT INTO agents DEFAULT VALUES;
 
 UPDATE actors 
-SET agent_id = 1,
+SET agent_id = 1
 WHERE actor_name = 'Joseph Gordon-Levitt';
 
 -- Prints a header for the movies output
