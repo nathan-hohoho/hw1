@@ -209,7 +209,7 @@ INSERT INTO agents DEFAULT VALUES;
 
 UPDATE actors 
 SET agent_id = 1,
-WHERE id IN (1, 2, 10);
+WHERE actor_name IN ('Christian Bale', 'Joseph Gordon-Levitt', 'Michael Caine');
 
 -- Prints a header for the movies output
 .print "Movies"
