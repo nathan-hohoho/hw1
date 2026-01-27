@@ -101,16 +101,23 @@ CREATE TABLE movies (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT,
     year_release INTEGER,
-    mpaa_rating INTEGER,
+    mpaa_rating TEXT,
     studio_id INTEGER,
-    actor_id INTEGER
 );
 --[ ] How do we resolve the many to many relationship of characters and movies?
 CREATE TABLE characters (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     character_name TEXT,
     actor_id INTEGER,
-    movie_id INTEGER
+);
+
+--Junction table of movie and characters, creates 2 one-to-many relatioships
+CREATE TABLE movie_character (
+    movie_id INTEGER NOT NULL,
+    character_id INTEGER NOT NULL
+    PRIMARY KEY (movie_id, character_id),
+    FOREIGN KEY (movie_id) REFERENCES movies(id),
+    FOREIGN KEY (character_id) REFERENCES characters(id)
 );
 
 CREATE TABLE actors (
@@ -129,8 +136,19 @@ CREATE TABLE studios (
 
 -- Insert data into your database that reflects the sample data shown above
 -- Use hard-coded foreign key IDs when necessary
--- TODO!
+INSERT INTO movies (
+    title,
+    year_release,
+    mpaa_rating,
+    studio_id
+)
+VALUES ('Batman Begins', 2005, 'PG-13', 1),
+('The Dark Knight', 2008,'PG-13', 1),
+('The Dark Knight Rises', 2012, 'PG-13', 1);
 
+UPDATE studios
+SET studio_name = "Warner Bros."
+WHERE id=1;
 -- Prints a header for the movies output
 .print "Movies"
 .print "======"
