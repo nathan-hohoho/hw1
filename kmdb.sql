@@ -122,7 +122,8 @@ CREATE TABLE movie_character (
 
 CREATE TABLE actors (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    agent_id INTEGER    
+    agent_id INTEGER
+    actor_name TEXT    
 );
 
 CREATE TABLE agents (
@@ -152,17 +153,19 @@ INSERT INTO studios (
 VALUES ('Warner Bros.');
 
 --Insert actors
-INSERT INTO actors DEFAULT VALUES; -- Christian Bale (id = 1)
-INSERT INTO actors DEFAULT VALUES; -- Michael Caine (id = 2)
-INSERT INTO actors DEFAULT VALUES; -- Liam Neeson (id = 3)
-INSERT INTO actors DEFAULT VALUES; -- Katie Holmes (id = 4)
-INSERT INTO actors DEFAULT VALUES; -- Gary Oldman (id = 5)
-INSERT INTO actors DEFAULT VALUES; -- Heath Ledger (id = 6)
-INSERT INTO actors DEFAULT VALUES; -- Aaron Eckhart (id = 7)
-INSERT INTO actors DEFAULT VALUES; -- Maggie Gyllenhaal (id = 8)
-INSERT INTO actors DEFAULT VALUES; -- Tom Hardy (id = 9)
-INSERT INTO actors DEFAULT VALUES; -- Joseph Gordon-Levitt (id = 10)
-INSERT INTO actors DEFAULT VALUES; -- Anne Hathaway (id = 11)
+INSERT INTO actors (actor_name)
+VALUES
+  ('Christian Bale'),
+  ('Michael Caine'),
+  ('Liam Neeson'),
+  ('Katie Holmes'),
+  ('Gary Oldman'),
+  ('Heath Ledger'),
+  ('Aaron Eckhart'),
+  ('Maggie Gyllenhaal'),
+  ('Tom Hardy'),
+  ('Joseph Gordon-Levitt'),
+  ('Anne Hathaway');
 
 --Insert characters for each actor
 INSERT INTO characters (character_name, actor_id) VALUES
@@ -201,6 +204,12 @@ INSERT INTO movie_character (movie_id, character_id) VALUES
 (3, 9),  -- Bane
 (3, 10), -- John Blake
 (3, 11); -- Selina Kyle
+
+INSERT INTO agents DEFAULT VALUES;
+
+UPDATE actors 
+SET agent_id = 1,
+WHERE id IN (1, 2, 10);
 
 -- Prints a header for the movies output
 .print "Movies"
